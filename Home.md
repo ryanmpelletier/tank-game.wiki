@@ -1,2 +1,2 @@
 Welcome to the tank-game wiki!
-[Tank Game](https://i.imgur.com/HDGPVPg.png)
+[Tank Game](https://imgur.com/HDGPVPg)
