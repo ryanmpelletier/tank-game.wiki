@@ -8,13 +8,15 @@ An initial “handshake” is used when a client connects to the server, this is
 1. Server responds to init event with welcome event, which sends the game width, game height.
 1. Client stores the game height and width from the server, and calculates its own screen height and width. The screen height and width is sent back to the server in a welcome_recieved event.
 1. Server stores the client’s screen height and screen width so that it knows which game objects are in the user’s view. Server stores the object for the client in the global client object array (which is iterated through in the game loop), and also inserts the user in the quadtree (more on this later).
-![Imgur](https://i.imgur.com/YkUsOYV.png)
+![Imgur](https://i.imgur.com/Ck09AP1.png)
 
 # Server Loops
 
 The server has four loops that run in calls to setInterval. Two of these loops are for updating the client’s radar and scoreboard. These aren’t super important when it comes to the architecture of the game, and don’t have too much of an impact on performance. They won't be discussed. 
+As we will see in the architecture discussion, these interval times are somewhat arbitrary and insignificant when many user's are connected.
 
-The two important loops are 
+![Imgur](https://i.imgur.com/AimtJkA.png)
+
 
 ## The game object updater loop
 	
@@ -26,5 +28,11 @@ This loop iterates through each connected client that was added in step 7 of the
 
 # Client Loops
 
-Obviously, the client has its own game loop too. This loop is used for both drawing the objects it received from the server’s game_objects_update event as well as sending the user input data to the server. After each redraw of the objects, the client sends a client_checkin event to the server, which consists of which of the w-a-s-d keys are pressed, if the spacebar is pressed, if the mouse is clicked, and the angle of the cursor from the center of the board.
+Obviously, the client has its own game loop too. This loop is used for drawing the objects that were received from the game_objects_update event.
+
+![Imgur](https://i.imgur.com/EEHXIZv.png)
+
+Importantly, after each game_objects_update event the client sends a client_checkin event to the server, which consists of which of the w-a-s-d keys are pressed, if the spacebar is pressed, if the mouse is clicked, and the angle of the cursor from the center of the board.
+
+![Imgur](https://i.imgur.com/rvFWdqi.png)
 
