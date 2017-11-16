@@ -1,7 +1,6 @@
 ## Initial Handshake
 
-An initial “handshake” is used when a client connects to the server, this is used to set up things that need to be ready for a user to start playing the game. After this initial handshake, these socket events are 
-
+An initial “handshake” is used when a client connects to the server, this is used to set up things that need to be ready for a user to start playing the game. After this initial handshake, the client's data is processed in the server's game loops.
 1. User opens up their web browser
 1. Web browser makes a WebSocket connection to server the server with Socket.io.
 1. Server creates object to store player data, keep track of the socket id to reference that user, and generates a spawn location
@@ -9,8 +8,7 @@ An initial “handshake” is used when a client connects to the server, this is
 1. Server responds to init event with welcome event, which sends the game width, game height.
 1. Client stores the game height and width from the server, and calculates its own screen height and width. The screen height and width is sent back to the server in a welcome_recieved event.
 1. Server stores the client’s screen height and screen width so that it knows which game objects are in the user’s view. Server stores the object for the client in the global client object array (which is iterated through in the game loop), and also inserts the user in the quadtree (more on this later).
-
-
+![Imgur](https://i.imgur.com/YkUsOYV.png)
 
 # Server Loops
 
