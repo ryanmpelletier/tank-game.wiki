@@ -36,3 +36,18 @@ Importantly, after each game_objects_update event the client sends a client_chec
 
 ![Imgur](https://i.imgur.com/rvFWdqi.png)
 
+# Storing Game Objects
+
+Our game needed to efficiently process lots of objects in two dimensional space. Two data structures we used for this are a quadtree and a spatial hash. The quadtree was used to store walls, bullets, and tanks. The spatial hash was used for storing the tank tracks.
+
+### Quadtree
+
+Uses a tree structure where each parent has four children. Game objects are stored in lists on tree nodes, and once the number of children on a node passes a threshold, the divides its area among 4 new children and disperses its objects to the appropriate child. This data structure helps to efficiently eliminate objects from consideration when doing two dimensional collision detection. 
+
+Read more about quadtrees [here](http://www.geeksforgeeks.org/quad-tree/).
+
+### Spatial Hash
+
+A spatial hash also efficiently eliminates objects from consideration when doing two dimensional collision detection. Spatial hashes divide the area of consideration into different buckets, and hash objects into a particular bucket (or buckets). The buckets can quickly be queried to find objects that could be colliding. We used a spatial hash for storing tank tracks because we read they were faster than quadtrees if all the objects stored were the same size.
+
+Read more about spatial hashes [here](https://gamedevelopment.tutsplus.com/tutorials/redesign-your-display-list-with-spatial-hashes--cms-27586)
