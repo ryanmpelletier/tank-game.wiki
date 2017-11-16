@@ -12,4 +12,11 @@ The development stack used is Node.js, WebSockets (with Socket.io), and HTML5 ca
 1. Lots of helpful IDE tools not available, because of the dynamic nature of JavaScript, simple refactoring options and autocomplete things were not as helpful as they would be in a language like Java. (It is possible I just don't know how to use them)
 1. Node's single thread of execution makes scaling up nearly impossible. The rest of this page will be dedicated to discussing this single limiting factor. 
 
+Lets review quickly how Node's runtime works. (In a **very** rough sense, but it gets the point across)
+
+Node works a little bit like your browser. Function calls and events are put into a single queue, and Node's processing loop takes a single item off at a time and runs it. 
+Where Node thrives is when these tasks in the queue can be handed off and run in the background asynchronously. An example would be an HTTP request for a large file. Node gets the request and hands off the task to an OS thread, then picks up the next item in the queue. When the OS is done getting the file, it puts a task into the queue that Node can later pick up and run to actually give the file to the client.
+
 ![Imgur](https://i.imgur.com/jXHD6lB.jpg)
+
+If you read much online about Node, you will read that it is not good for CPU intensive tasks. What happens is that when the number of connected users gets high, the server's game loops become CPU intensive tasks. This essentially bogs everything down. A single thread of a CPU simply can only do so much. In my opinion, this makes Node unfit to be a back-end for most simple multiplayer games.
