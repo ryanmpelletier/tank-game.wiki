@@ -1,0 +1,1 @@
+Coming soon, this will show you how to add bots to the game to test performance and also play against!
