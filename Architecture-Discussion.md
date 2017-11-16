@@ -10,7 +10,7 @@ The development stack used is Node.js, WebSockets (with Socket.io), and HTML5 ca
 ### Architecture Cons
 1. Hard to develop good design because you aren’t forced to think about it. In other words it is hard to make reusable, interchangeable code in the traditional object oriented sense. This leads to a project that easily lets in cluttered code that "just works" but isn't easy to maintain.
 1. Lots of helpful IDE tools not available, because of the dynamic nature of JavaScript, simple refactoring options and autocomplete things were not as helpful as they would be in a language like Java. (It is possible I just don't know how to use them)
-1. Node's single thread of execution makes scaling up nearly impossible. The rest of this page will be dedicated to discussing this single limiting factor. 
+1.** Node's single thread of execution makes scaling up nearly impossible.** The rest of this page will be dedicated to discussing this single limiting factor. 
 
 Lets review quickly how Node's runtime works. (In a **very** rough sense, but it gets the point across)
 
